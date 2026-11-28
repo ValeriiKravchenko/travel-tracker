@@ -16,13 +16,13 @@ public class PlaceService {
         this.placeRepository = placeRepository;
     }
 
-    public List<Place> fidAll() {
+    public List<Place> findAll() {
         return placeRepository.findAll().stream()
                 .sorted(Comparator.comparing(Place::name))
                 .toList();
     }
 
-    public Optional<Place> fidById(Long id) {
+    public Optional<Place> findById(Long id) {
         return placeRepository.findById(id);
     }
 }

@@ -21,12 +21,12 @@ public class PlaceController {
 
     @GetMapping
     public List<Place> getAll() {
-        return placeService.fidAll();
+        return placeService.findAll();
     }
 
     @GetMapping("/{id}")
     public Place getById(@PathVariable Long id) {
-        return placeService.fidById(id)
+        return placeService.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Place not found: " + id));
     }
 }
