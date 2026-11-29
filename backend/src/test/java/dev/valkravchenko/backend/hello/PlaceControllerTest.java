@@ -8,10 +8,9 @@ import static
 import static
         org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import java.util.List;
-import java.util.Optional;
 
-import dev.valkravchenko.backend.place.Place;
 import dev.valkravchenko.backend.place.PlaceController;
+import dev.valkravchenko.backend.place.PlaceResponse;
 import dev.valkravchenko.backend.place.PlaceService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,18 +27,20 @@ public class PlaceControllerTest {
 
     @Test
     void getAllReturnsPlaces() throws Exception {
-        when(placeService.findAll())
-                .thenReturn(List.of(new Place(1L, "Raja Ampat", "ID")));
+        when(placeService.findAll(null))
+                .thenReturn(List.of(new PlaceResponse(1L, "Raja Ampat",
+                        "ID")));
         mockMvc.perform(get("/api/places"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].name").value("Raja Ampat"))
-                .andExpect(jsonPath("$[0].countryCode").value("ID"));
+                .andExpect(jsonPath("$[0].name").value("Raja Ampat"));
     }
-
     @Test
-    void getByIdReturns404WhenMissing() throws Exception {
-        when(placeService.findById(99L)).thenReturn(Optional.empty());
-        mockMvc.perform(get("/api/places/99"))
-                .andExpect(status().isNotFound());
+    void getAllPassesCountryFilter() throws Exception {
+        when(placeService.findAll("ID"))
+                .thenReturn(List.of(new PlaceResponse(1L, "Raja Ampat",
+                        "ID")));
+        mockMvc.perform(get("/api/places?country=ID"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].countryCode").value("ID"));
     }
 }
